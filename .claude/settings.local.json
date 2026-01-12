@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@latest:*)",
+      "Bash(npm run build:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run lint)",
+      "Bash(curl -s -X POST \"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent\" -H \"x-goog-api-key: AIzaSyCBCL_5Q0n1fz3g88ljOYZ_jpoSZBpuQAY\" -H \"Content-Type: application/json\" -d \"{\"\"contents\"\": [{\"\"parts\"\": [{\"\"text\"\": \"\"Generate a sophisticated, dark-themed abstract background image for a premium cosmetic surgery landing page. The image should feature elegant gradients from deep charcoal \\(#18181B\\) to subtle purple accents \\(#8B5CF6\\). Include soft, flowing organic shapes suggesting body contours. Modern, minimalist, luxurious feel. No text, no people, just abstract decorative elements. High-end medical spa aesthetic.\"\"}]}], \"\"generationConfig\"\": {\"\"responseModalities\"\": [\"\"TEXT\"\", \"\"IMAGE\"\"]}}\")",
+      "Bash(curl:*)",
+      "Bash(npm install)",
+      "Bash(git init:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nInitial commit: Landing Maker 프로젝트\n\n- Lead maker Landing: 레퍼런스 및 에이전트 시스템\n- projects/OUTFIT-지방흡입: 지방흡입 랜딩페이지 \\(Next.js\\)\n- projects/다이어트-랜딩: 개념원리 다이어트 랜딩페이지 \\(Next.js\\)\n- Gemini API로 생성된 배경 이미지 포함\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")"
+    ]
+  }
+}
