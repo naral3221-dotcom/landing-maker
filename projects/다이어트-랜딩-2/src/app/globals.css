@@ -1,0 +1,552 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+/* === 기본 설정 (라이트 모드) === */
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  background-color: #FFFBF5;
+  color: #2d2a26;
+  overscroll-behavior: none;
+}
+
+/* === 모바일 컨테이너 (600px 제한) === */
+.mobile-container {
+  @apply max-w-mobile mx-auto;
+}
+
+/* === 스크롤바 스타일 (라이트 모드) === */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f9f3eb;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #d9c0a5;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c5a585;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* === 그라디언트 텍스트 (라이트 모드) === */
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-coral-500;
+}
+
+.gradient-text-accent {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-600 to-primary-500;
+}
+
+/* === 글래스 효과 (라이트 모드) === */
+.glass {
+  @apply backdrop-blur-xl bg-white/70 border border-warm-200;
+}
+
+.glass-warm {
+  @apply backdrop-blur-xl bg-warm-50/80 border border-warm-200;
+}
+
+/* === 카드 효과 === */
+.card-3d {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.card-3d:hover {
+  transform: rotateX(2deg) rotateY(-2deg);
+}
+
+/* === 스와이프 카드 === */
+.swipe-card {
+  @apply transition-transform duration-300 ease-out;
+  touch-action: pan-x;
+}
+
+/* === CTA 버튼 효과 (라이트 모드) === */
+.cta-glow {
+  @apply relative overflow-hidden;
+  box-shadow: 0 4px 24px rgba(232, 131, 74, 0.3);
+}
+
+.cta-glow::before {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent;
+  transform: translateX(-100%);
+  animation: shimmer 2.5s infinite;
+}
+
+.cta-glow:active {
+  transform: scale(0.97);
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* === 펄스 링 효과 === */
+.pulse-ring {
+  @apply absolute rounded-full;
+  animation: pulseRing 2s infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* === 숫자 카운터 효과 === */
+.counter {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* === 스크롤 스냅 === */
+.snap-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* === 섹션 전환 효과 === */
+.section-transition {
+  @apply transition-all duration-500 ease-out;
+}
+
+/* === 터치 피드백 === */
+.touch-feedback {
+  @apply active:scale-95 transition-transform duration-150;
+}
+
+/* === 프로그레스 바 === */
+.progress-bar {
+  @apply h-1 bg-warm-200 rounded-full overflow-hidden;
+}
+
+.progress-bar-fill {
+  @apply h-full bg-gradient-to-r from-primary-500 to-coral-500 rounded-full;
+  transition: width 0.5s ease-out;
+}
+
+/* === 스티키 헤더 === */
+.sticky-shrink {
+  @apply transition-all duration-300;
+}
+
+.sticky-shrink.shrunk {
+  @apply py-1;
+}
+
+/* === 카드 스택 효과 === */
+.card-stack {
+  @apply relative;
+}
+
+.card-stack > * {
+  @apply absolute inset-0 transition-all duration-300;
+}
+
+/* === 텍스트 그라디언트 애니메이션 === */
+.animated-gradient {
+  background-size: 200% auto;
+  animation: gradientMove 3s ease infinite;
+}
+
+@keyframes gradientMove {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+
+/* === 섹션 인디케이터 === */
+.section-indicator {
+  @apply fixed right-4 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-2;
+}
+
+.section-indicator-dot {
+  @apply w-2 h-2 rounded-full bg-warm-400 transition-all duration-300;
+}
+
+.section-indicator-dot.active {
+  @apply bg-primary-500 h-6;
+}
+
+/* === 플로팅 요소 === */
+.floating {
+  animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* === 스크롤 힌트 애니메이션 === */
+.scroll-hint {
+  animation: scrollHint 1.5s ease-in-out infinite;
+}
+
+@keyframes scrollHint {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 0.5;
+  }
+}
+
+/* === 라이브 인디케이터 === */
+.live-dot {
+  @apply w-2 h-2 rounded-full bg-accent-500;
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+}
+
+/* === 그라디언트 보더 === */
+.gradient-border {
+  @apply relative;
+}
+
+.gradient-border::before {
+  content: '';
+  @apply absolute inset-0 rounded-xl p-[1px];
+  background: linear-gradient(135deg, #e8834a, #f86f4d, #42a872);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* === 카운트다운 타이머 === */
+.countdown-box {
+  @apply bg-white/80 backdrop-blur-sm rounded-lg px-3 py-2 text-center min-w-[60px] shadow-soft;
+}
+
+.countdown-number {
+  @apply text-2xl font-bold text-dark tabular-nums;
+}
+
+.countdown-label {
+  @apply text-[10px] text-warm-600 uppercase tracking-wider;
+}
+
+/* === 배지 효과 === */
+.badge-glow {
+  box-shadow: 0 0 20px currentColor;
+}
+
+/* ========================================
+   섹션 구분 스타일 (라이트 모드)
+   ======================================== */
+
+/* 섹션 디바이더 */
+.section-divider {
+  @apply relative;
+}
+
+.section-divider::before {
+  content: '';
+  @apply absolute top-0 left-5 right-5 h-px bg-gradient-to-r from-transparent via-warm-300 to-transparent;
+}
+
+/* 섹션 배경 변형 */
+.section-bg-cream {
+  background: #FFFBF5;
+}
+
+.section-bg-ivory {
+  background: #FFF9F0;
+}
+
+.section-bg-warm {
+  background: #f9f3eb;
+}
+
+.section-bg-gradient {
+  background: linear-gradient(180deg, #FFFBF5 0%, #FFF9F0 100%);
+}
+
+.section-bg-gradient-warm {
+  background: linear-gradient(180deg, #FFF9F0 0%, #f9f3eb 100%);
+}
+
+.section-bg-accent-soft {
+  background: linear-gradient(135deg, rgba(232, 131, 74, 0.05) 0%, rgba(248, 111, 77, 0.05) 100%);
+}
+
+/* 섹션 타이틀 스타일 */
+.section-title {
+  @apply text-2xl font-bold text-dark mb-3;
+  letter-spacing: -0.02em;
+}
+
+.section-title-lg {
+  @apply text-3xl font-bold text-dark mb-4;
+  letter-spacing: -0.03em;
+}
+
+.section-subtitle {
+  @apply text-warm-700 text-sm leading-relaxed;
+}
+
+.section-subtitle-lg {
+  @apply text-warm-600 text-base leading-relaxed;
+}
+
+.section-label {
+  @apply inline-block text-xs font-bold text-primary-600 uppercase tracking-widest mb-3;
+}
+
+/* 섹션 헤더 컨테이너 */
+.section-header {
+  @apply text-center mb-10;
+}
+
+.section-header-left {
+  @apply text-left mb-8;
+}
+
+/* 섹션 패딩 */
+.section-padding {
+  @apply py-20;
+}
+
+.section-padding-sm {
+  @apply py-14;
+}
+
+/* 섹션 번호 인디케이터 */
+.section-number {
+  @apply inline-flex items-center justify-center w-10 h-10 rounded-full
+         bg-gradient-to-r from-primary-500 to-coral-500
+         text-white text-sm font-bold mb-4;
+}
+
+/* ========================================
+   타이포그래피 개선 (라이트 모드)
+   ======================================== */
+
+.text-display {
+  @apply text-3xl font-bold text-dark leading-tight;
+  letter-spacing: -0.03em;
+}
+
+.text-headline {
+  @apply text-xl font-bold text-dark leading-snug;
+  letter-spacing: -0.02em;
+}
+
+.text-body {
+  @apply text-base text-warm-700 leading-relaxed;
+}
+
+.text-body-lg {
+  @apply text-lg text-warm-700 leading-relaxed;
+}
+
+.text-caption {
+  @apply text-sm text-warm-500;
+}
+
+/* 강조 텍스트 */
+.text-highlight {
+  @apply relative inline-block;
+}
+
+.text-highlight::after {
+  content: '';
+  @apply absolute bottom-0 left-0 right-0 h-2 bg-primary-200 -z-10;
+}
+
+/* ========================================
+   카드 스타일 개선 (라이트 모드)
+   ======================================== */
+
+.card-base {
+  @apply bg-white rounded-2xl border border-warm-200;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.card-elevated {
+  @apply bg-white rounded-2xl border border-warm-100;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+.card-warm {
+  @apply bg-warm-50 rounded-2xl border border-warm-200;
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:shadow-card-hover hover:border-warm-300;
+}
+
+.card-active {
+  @apply bg-primary-50 border-primary-200;
+}
+
+/* ========================================
+   리스트 스타일 (라이트 모드)
+   ======================================== */
+
+.list-check li {
+  @apply relative pl-7 mb-3 text-warm-700;
+}
+
+.list-check li::before {
+  content: '✓';
+  @apply absolute left-0 text-primary-500 font-bold;
+}
+
+.list-dot li {
+  @apply relative pl-5 mb-2 text-warm-700;
+}
+
+.list-dot li::before {
+  content: '';
+  @apply absolute left-0 top-2 w-2 h-2 rounded-full bg-gradient-to-r from-primary-500 to-coral-500;
+}
+
+/* ========================================
+   아이콘 컨테이너 (라이트 모드)
+   ======================================== */
+
+.icon-box {
+  @apply w-12 h-12 rounded-xl flex items-center justify-center text-xl bg-warm-100;
+}
+
+.icon-box-sm {
+  @apply w-10 h-10 rounded-lg flex items-center justify-center text-lg bg-warm-100;
+}
+
+.icon-box-lg {
+  @apply w-16 h-16 rounded-2xl flex items-center justify-center text-2xl;
+}
+
+/* ========================================
+   구분선 스타일 (라이트 모드)
+   ======================================== */
+
+.divider {
+  @apply h-px bg-warm-200 my-6;
+}
+
+.divider-gradient {
+  @apply h-px my-8 bg-gradient-to-r from-transparent via-warm-300 to-transparent;
+}
+
+.divider-vertical {
+  @apply w-px bg-warm-200 mx-4;
+}
+
+/* ========================================
+   뱃지 스타일 (라이트 모드)
+   ======================================== */
+
+.badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-bold;
+}
+
+.badge-primary {
+  @apply bg-primary-100 text-primary-700;
+}
+
+.badge-coral {
+  @apply bg-coral-100 text-coral-700;
+}
+
+.badge-accent {
+  @apply bg-accent-100 text-accent-700;
+}
+
+.badge-warm {
+  @apply bg-warm-200 text-warm-700;
+}
+
+/* ========================================
+   이미지 스타일
+   ======================================== */
+
+.img-rounded {
+  @apply rounded-2xl overflow-hidden;
+}
+
+.img-shadow {
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+}
+
+.img-warm-border {
+  @apply border-4 border-warm-100;
+}
+
+/* ========================================
+   선택적 감소된 모션
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

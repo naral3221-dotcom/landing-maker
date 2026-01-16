@@ -1,0 +1,71 @@
+@import url('https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/variable/woff2/SUIT-Variable.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Classic Navy Design System */
+  --color-navy: #1E3A5F;
+  --color-navy-light: #2563EB;
+  --color-navy-dark: #0F172A;
+  --color-surface: #F8FAFC;
+  --color-text: #0F172A;
+  --color-text-secondary: #475569;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'SUIT', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--color-text);
+  background-color: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'SUIT', sans-serif;
+  font-weight: 700;
+  color: var(--color-navy-dark);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Hide scrollbar for mobile */
+::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area for mobile */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Navy gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Navy button hover effect */
+.btn-navy {
+  @apply bg-navy-800 text-white transition-all duration-300;
+}
+
+.btn-navy:hover {
+  @apply bg-navy-700 shadow-navy-lg;
+}

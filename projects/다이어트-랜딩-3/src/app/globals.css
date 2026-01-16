@@ -1,0 +1,304 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+:root {
+  --vh: 1vh;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  background-color: #f8f9fa;
+  color: #1a1a1a;
+  overflow-x: hidden;
+}
+
+/* Hide scrollbar but keep functionality */
+::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Story Section Base */
+.story-section {
+  @apply min-h-screen w-full flex flex-col justify-center items-center px-6 py-12 relative;
+}
+
+/* Dark Story Section (for contrast pages) */
+.story-section-dark {
+  @apply min-h-screen w-full flex flex-col justify-center items-center px-6 py-12 relative;
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+/* Snap Scroll Container */
+.snap-container {
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+  height: 100vh;
+  -webkit-overflow-scrolling: touch;
+}
+
+.snap-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Instagram Story Text Styles */
+.story-title {
+  @apply text-3xl xs:text-4xl font-bold leading-tight;
+}
+
+.story-subtitle {
+  @apply text-lg xs:text-xl font-medium opacity-80;
+}
+
+.story-body {
+  @apply text-base xs:text-lg leading-relaxed opacity-90;
+}
+
+/* Clean Accent Text */
+.accent-text {
+  color: #ff6b9d;
+}
+
+.accent-text-coral {
+  color: #ff7f7f;
+}
+
+/* Gradient Text */
+.gradient-text {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, #ff6b9d 0%, #ff7f7f 100%);
+}
+
+.gradient-text-dark {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, #3c4043 0%, #5f6368 100%);
+}
+
+/* Sticker/Badge Style - Light Theme */
+.sticker {
+  @apply inline-block px-4 py-2 rounded-full text-sm font-bold;
+  background: rgba(255, 107, 157, 0.1);
+  color: #ff6b9d;
+  border: 1px solid rgba(255, 107, 157, 0.2);
+}
+
+.sticker-dark {
+  @apply inline-block px-4 py-2 rounded-full text-sm font-bold;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+/* Chat Bubble Style - Light Theme */
+.chat-bubble {
+  @apply relative px-5 py-3 rounded-2xl;
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.chat-bubble::after {
+  content: '';
+  @apply absolute -bottom-2 left-6 w-4 h-4;
+  background: #ffffff;
+  transform: rotate(45deg);
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.chat-bubble-dark {
+  @apply relative px-5 py-3 rounded-2xl;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.chat-bubble-dark::after {
+  content: '';
+  @apply absolute -bottom-2 left-6 w-4 h-4;
+  background: rgba(255, 255, 255, 0.1);
+  transform: rotate(45deg);
+}
+
+/* Animated Background Blobs */
+.blob {
+  @apply absolute rounded-full blur-3xl opacity-20;
+  animation: blob-float 8s ease-in-out infinite;
+}
+
+@keyframes blob-float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -30px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+/* Pulse Ring Animation */
+.pulse-ring {
+  @apply absolute rounded-full;
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Card Styles - Light Theme */
+.glass-card {
+  @apply rounded-2xl p-6;
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.glass-card-dark {
+  @apply rounded-2xl p-6;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Feature Card - Light Theme */
+.feature-card {
+  @apply rounded-xl p-4;
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.feature-card-dark {
+  @apply rounded-xl p-4;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* CTA Button - Clean Style */
+.cta-button {
+  @apply relative px-8 py-4 rounded-full font-bold text-lg overflow-hidden text-white;
+  background: linear-gradient(135deg, #ff6b9d 0%, #ff8fab 100%);
+  box-shadow: 0 4px 20px rgba(255, 107, 157, 0.3);
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 30px rgba(255, 107, 157, 0.4);
+}
+
+.cta-button::before {
+  content: '';
+  @apply absolute inset-0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+
+.cta-button:hover::before {
+  transform: translateX(100%);
+}
+
+/* Form Styles - Light Theme */
+.form-input {
+  @apply w-full px-4 py-4 rounded-xl outline-none transition-all;
+  background: #f8f9fa;
+  border: 1px solid #e8eaed;
+  color: #1a1a1a;
+}
+
+.form-input::placeholder {
+  color: #9aa0a6;
+}
+
+.form-input:focus {
+  background: #ffffff;
+  border-color: #ff6b9d;
+  box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
+}
+
+/* Form Styles - Dark Theme */
+.form-input-dark {
+  @apply w-full px-4 py-4 rounded-xl outline-none transition-all;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.form-input-dark::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.form-input-dark:focus {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 107, 157, 0.5);
+  box-shadow: 0 0 20px rgba(255, 107, 157, 0.2);
+}
+
+/* Progress Bar */
+.progress-bar {
+  @apply h-1 rounded-full overflow-hidden;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.progress-bar-fill {
+  @apply h-full rounded-full;
+  background: linear-gradient(90deg, #ff6b9d, #ff8fab);
+}
+
+/* Typing Cursor */
+.typing-cursor::after {
+  content: '|';
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Emoji Reactions */
+.emoji-float {
+  animation: emoji-float 3s ease-out forwards;
+}
+
+@keyframes emoji-float {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Text Shadow for readability on images */
+.text-shadow {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.text-shadow-strong {
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+}
